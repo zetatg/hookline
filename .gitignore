@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+.DS_Store
+Thumbs.db
+# datasets are large and have their own licences: download with get_data.py
+data/*
+!data/.gitkeep

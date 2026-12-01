@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>hookline: explainable phishing URL detector</title>
+  <meta name="description" content="A machine-learning phishing URL detector that explains its verdict. Runs in your browser and never visits the link.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>hookline</h1>
+      <p>Paste a link to see how phishy it looks, and why. A machine-learning model reads only the URL text, in your browser. The link is never opened.</p>
+    </header>
+
+    <form id="form" class="card" autocomplete="off">
+      <label for="url">URL</label>
+      <div class="field">
+        <input id="url" type="text" spellcheck="false" autocapitalize="off" placeholder="https://example.com/login" disabled>
+        <button id="go" class="primary" type="submit" disabled>Check</button>
+      </div>
+      <div class="examples">
+        <span class="muted">Try:</span>
+        <button type="button" data-example="https://www.paypal.com/signin">paypal.com/signin</button>
+        <button type="button" data-example="http://paypal.com.account-verify-3921.xyz/login.php?session=8f2a">paypal look-alike</button>
+        <button type="button" data-example="http://185.62.190.4/apple/id/unlock/index.html">raw IP</button>
+        <button type="button" data-example="https://github.com/zetatg">github.com</button>
+      </div>
+      <p id="status" class="muted small" role="status"></p>
+    </form>
+
+    <section id="result" class="card" hidden aria-live="polite">
+      <div class="score-row">
+        <div class="gauge"><div id="gauge-fill"></div></div>
+        <div>
+          <div id="verdict" class="verdict"></div>
+          <div id="prob" class="muted"></div>
+        </div>
+      </div>
+      <h2>Why</h2>
+      <ul id="reasons"></ul>
+      <details>
+        <summary>All features</summary>
+        <table id="features">
+          <thead><tr><th>Feature</th><th>Value</th><th>Push</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <p class="muted small">Bars show how far each feature pushes toward phishing (right, red) or safe (left, green).</p>
+      </details>
+    </section>
+
+    <section class="card note">
+      <h2>Good to know</h2>
+      <ul>
+        <li>It judges only the <b>text</b> of the URL. It doesn't load the page, check its certificate or look at its content.</li>
+        <li>A low score doesn't make a link safe. Attackers can use clean-looking URLs, and real sites get hacked.</li>
+        <li>When in doubt, don't click: open the site by typing its address yourself.</li>
+      </ul>
+      <p id="model-info" class="muted small"></p>
+    </section>
+
+    <footer class="muted small">Open source on <a href="https://github.com/zetatg/hookline" target="_blank" rel="noopener">GitHub</a>.</footer>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
